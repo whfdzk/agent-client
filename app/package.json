@@ -4,7 +4,7 @@
   "private": true,
   "description": "迅答 · 智能客服工单的顾客端（uni-app，跑 H5）",
   "license": "MIT",
-  "author": "王海帆 <qingran_7023@qq.com>",
+  "author": "whfdzk <qingran_7023@qq.com>",
   "engines": {
     "node": ">=18"
   },

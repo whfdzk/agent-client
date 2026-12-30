@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "迅答：客服工作台和管理后台",
-  "author": "王海帆 <qingran_7023@qq.com>",
+  "author": "whfdzk <qingran_7023@qq.com>",
   "license": "MIT",
   "type": "module",
   "scripts": {
