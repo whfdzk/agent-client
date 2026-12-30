@@ -1,0 +1,53 @@
+# 所有可能要改的东西都能用环境变量改，冒号后面是默认值
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: desk-server
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:xunda}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 12
+      minimum-idle: 2
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 5s
+
+app:
+  shop-name: 暖禾小家电
+  bot-name: 小满
+
+  # 四个亮点各有三版，改这里就能切换，也可以在管理端当场切
+  versions:
+    handoff: ${HANDOFF_VERSION:3}   # 转人工：    1 让模型自己判断  2 没查到资料就转  3 按业务分风险，带前情
+    kb: ${KB_VERSION:3}             # 知识库问答：1 整篇塞进去  2 切块按向量搜  3 关键词加向量两路搜再排序，附出处
+    learn: ${LEARN_VERSION:3}       # 人教会它：  1 人工整理  2 结单自动生成、直接入库  3 人审过才入库，旧的作废
+    cost: ${COST_VERSION:3}         # 费用和限流：1 不管  2 按人限次数  3 按 token 记账，超了换便宜的，重复问题用现成答案
+
+  gateway:
+    heartbeat-seconds: 20
+
+  ai:
+    # 前三个都配上才会调真模型，否则用本地假模型（演示模式）。兼容 OpenAI 接口格式（chat/completions）的都行，地址自己填
+    base-url: ${AI_BASE_URL:}
+    model: ${AI_MODEL:}
+    api-key: ${AI_API_KEY:}
+    cheap-model: ${AI_CHEAP_MODEL:}   # 超额以后换的便宜模型，不填就和主力一样
+    embed-model: ${AI_EMBED_MODEL:}   # 向量模型，不填就用本地算的字词向量
+
+mybatis-plus:
+  global-config:
+    banner: false
+
+logging:
+  level:
+    com.chenqian.desk: info
+    io.netty.bootstrap.Bootstrap: error   # Windows 不支持几个可选的 TCP 参数，不影响使用，不用每次都提醒

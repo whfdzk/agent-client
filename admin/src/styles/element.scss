@@ -1,0 +1,130 @@
+// Element Plus 的颜色和圆角都读 CSS 变量，这里改掉变量，所有组件一起变，不用一个个覆盖样式。
+:root {
+  --el-color-primary: #2f4b9c;
+  --el-color-primary-light-3: #4d67b3;
+  --el-color-primary-light-5: #8497cd;
+  --el-color-primary-light-7: #b7c3e3;
+  --el-color-primary-light-8: #d0d8ee;
+  --el-color-primary-light-9: #e7ecf8;
+  --el-color-primary-dark-2: #223874;
+
+  --el-color-danger: #bd3519;
+  --el-color-danger-light-3: #d0695a;
+  --el-color-danger-light-5: #de9a8c;
+  --el-color-danger-light-7: #ebc2ba;
+  --el-color-danger-light-8: #f2d6d0;
+  --el-color-danger-light-9: #fcebe6;
+  --el-color-danger-dark-2: #972a14;
+
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink-2);
+  --el-text-color-secondary: var(--ink-3);
+  --el-text-color-placeholder: #717c92;
+
+  --el-bg-color: var(--surface);
+  --el-bg-color-page: var(--bg);
+  --el-fill-color-light: var(--sunk);
+  --el-border-color: #c3ccdc;
+  --el-border-color-light: var(--line);
+  --el-border-color-lighter: var(--line-soft);
+  --el-border-color-hover: #8f9cb5;
+
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 3px;
+  --el-font-family: var(--font);
+  --el-mask-color: rgb(255 255 255 / 70%);
+}
+
+// 文字按钮去掉左右内边距，放在表格里才和列标题对齐
+.el-button.is-link {
+  padding: 2px 0;
+}
+.el-button.is-link + .el-button.is-link {
+  margin-left: 14px;
+}
+
+// ---------- 表格：行矮一点，一屏多看几行 ----------
+.el-table {
+  --el-table-header-bg-color: var(--sunk);
+  --el-table-header-text-color: var(--ink-2);
+  --el-table-row-hover-bg-color: #f3f6fc;
+  --el-table-border-color: var(--line-soft);
+  --el-table-text-color: var(--ink);
+  font-size: 13px;
+
+  th.el-table__cell {
+    padding: 6px 0;
+    font-weight: 500;
+  }
+
+  td.el-table__cell {
+    padding: 8px 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // 整行能点的表格
+  &.is-clickable .el-table__row {
+    cursor: pointer;
+  }
+
+  .el-table__inner-wrapper::before {
+    display: none;
+  }
+
+  .el-table__empty-text {
+    width: auto;
+    line-height: 1.6;
+  }
+}
+
+// ---------- 弹窗、抽屉 ----------
+.el-dialog {
+  --el-dialog-border-radius: 6px;
+  padding: 20px 24px 24px;
+}
+
+.el-message-box {
+  --el-messagebox-border-radius: 6px;
+  --el-messagebox-width: 440px;
+  padding: 18px 22px;
+}
+
+.el-dialog__title,
+.el-message-box__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.el-message-box__message {
+  line-height: 1.75;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 14px 20px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.el-drawer__body {
+  padding: 0;
+}
+
+.el-form-item__label {
+  font-weight: 500;
+}
+
+.el-pagination {
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- 新工单的提醒 ----------
+.ticket-notice {
+  border-left: 4px solid var(--brand);
+  cursor: pointer;
+
+  &.is-high {
+    background: var(--high-wash);
+    border-left-color: var(--high);
+  }
+}

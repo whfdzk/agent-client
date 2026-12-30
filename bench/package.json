@@ -1,0 +1,19 @@
+{
+  "name": "desk-bench",
+  "private": true,
+  "type": "module",
+  "description": "智能客服工单的主流程脚本和四个实测脚本",
+  "scripts": {
+    "smoke": "node smoke.mjs",
+    "kb": "node 1-kb.mjs",
+    "handoff": "node 2-handoff.mjs",
+    "learn": "node 3-learn.mjs",
+    "cost": "node 4-cost.mjs",
+    "clean": "node clean.mjs"
+  },
+  "dependencies": {
+    "ioredis": "5.11.1",
+    "mysql2": "3.27.0",
+    "ws": "8.23.4"
+  }
+}

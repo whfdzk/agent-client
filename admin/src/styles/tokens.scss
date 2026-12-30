@@ -1,0 +1,48 @@
+// 全站的颜色和字体都从这里取。想换个颜色改这一个文件就行。
+:root {
+  // 靛蓝：能点的、选中的、客服说的话
+  --brand: #2f4b9c;
+  --brand-deep: #223874;
+  --brand-line: #a9b8e0;
+  --brand-wash: #e7ecf8;
+
+  // 青：只给 AI 用。不管在哪个页面，看到这个颜色就知道“这是 AI 写的”
+  --ai: #1a635c;
+  --ai-line: #9fcbc5;
+  --ai-wash: #e2f1ee;
+
+  // 朱红是高风险、超时、出错；赭黄是中风险、要留意。平时页面上不该有这两种颜色
+  --high: #bd3519;
+  --high-line: #eab3a5;
+  --high-wash: #fcebe6;
+  --mid: #855a05;
+  --mid-line: #e0c78c;
+  --mid-wash: #f9f0da;
+
+  --ok: #3a7227;
+  --ok-wash: #e9f2e4;
+
+  // 文字，从重到轻三档
+  --ink: #16213a;
+  --ink-2: #45516a;
+  --ink-3: #5f6b83;
+
+  // 底色，从深到浅：菜单条、页面、凹下去的地方、纸面
+  --rail: #dfe5f0;
+  --bg: #f3f5fa;
+  --sunk: #eaeef6;
+  --surface: #ffffff;
+
+  // 线
+  --line: #d3dae7;
+  --line-soft: #e4e9f2;
+  --line-strong: #a3afc5;
+
+  // 图表里要分几类时用，和靛蓝是同一个色，越浅表示越便宜
+  --chart-mid: #7f95d3;
+  --chart-light: #c5d0ea;
+
+  --font: 'HarmonyOS Sans SC', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+  --page-side: 28px;
+}

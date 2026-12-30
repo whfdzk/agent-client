@@ -1,0 +1,16 @@
+{
+  "pages": [
+    { "path": "pages/chat/chat", "style": { "navigationBarTitleText": "迅答 · 暖禾小家电", "navigationStyle": "custom" } },
+    { "path": "pages/tickets/tickets", "style": { "navigationBarTitleText": "我的工单 · 迅答", "navigationStyle": "custom" } },
+    { "path": "pages/ticket/ticket", "style": { "navigationBarTitleText": "工单进度 · 迅答", "navigationStyle": "custom" } },
+    { "path": "pages/orders/orders", "style": { "navigationBarTitleText": "我的订单 · 迅答", "navigationStyle": "custom" } },
+    { "path": "pages/history/history", "style": { "navigationBarTitleText": "以前的咨询 · 迅答", "navigationStyle": "custom" } },
+    { "path": "pages/me/me", "style": { "navigationBarTitleText": "我的 · 迅答", "navigationStyle": "custom" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录 · 迅答", "navigationStyle": "custom" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FBF7F1",
+    "backgroundColor": "#FBF7F1"
+  }
+}

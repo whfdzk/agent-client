@@ -1,0 +1,197 @@
+html {
+  color-scheme: light;
+}
+
+page,
+body {
+  background: $bg;
+  color: $ink;
+  font-family: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 所有能点的东西都用 Tap 组件，它是真正的 <button>，键盘也能操作。这里去掉浏览器自带的样子 */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  user-select: none;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+/* 只有图标的按钮 */
+.icon-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius;
+  color: $ink-2;
+
+  &:hover {
+    background: $hover;
+    color: $ink;
+  }
+}
+
+.btn {
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d6c5ae;
+  border-radius: $radius;
+  background: $paper;
+  color: $ink;
+  font-size: 15px;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: $hover;
+  }
+
+  &.primary {
+    border-color: $primary;
+    background: $primary;
+    color: #fff;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background: $primary-dark;
+    }
+  }
+
+  &.small {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  &.block {
+    width: 100%;
+  }
+}
+
+.link {
+  color: $primary-dark;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* 一块纸面：订单、工单、申请单都放在上面 */
+.card {
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $paper;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #cdbba3;
+  border-radius: $radius;
+  background: $paper;
+  font-size: 16px; // 小于 16px 时，iPhone 点进输入框会把整个页面放大
+
+  &:focus-within {
+    border-color: $primary;
+  }
+}
+
+.input-hint {
+  color: #857161;
+}
+
+.tag {
+  display: inline-block;
+  flex: none;
+  padding: 0 7px;
+  border-radius: 3px;
+  background: $hover;
+  color: $ink-2;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+
+  &.primary {
+    background: $primary-soft;
+    color: $primary-dark;
+  }
+
+  &.agent {
+    background: $agent-soft;
+    color: $agent;
+  }
+
+  &.ok {
+    background: $ok-soft;
+    color: $ok;
+  }
+
+  &.warn {
+    background: $warn-soft;
+    color: $warn;
+  }
+
+  &.danger {
+    background: $danger-soft;
+    color: $danger;
+  }
+}
+
+/* 一行放不下就显示省略号 */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 数字一样宽，上下对得齐 */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 用户和 AI 写的文字：保留换行，可以选中复制，超长的网址也不会撑破 */
+.said {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

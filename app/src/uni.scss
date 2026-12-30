@@ -1,0 +1,36 @@
+/* 全站共用的颜色和尺寸。uni-app 会自动把这个文件加到每个组件的样式前面，直接用变量名就行 */
+
+$bg: #fbf7f1; // 暖白，像刷过的墙
+$side: #f3ebdf; // 左边一条、输入区周围
+$paper: #fffdf8; // 小满的便签、卡片
+$line: #e6dac9;
+$hover: #f1e7d9;
+
+$primary: #b4532a; // 陶土红橙：按钮、角标、顾客自己的话
+$primary-dark: #8f3f1d;
+$primary-soft: #f7e2d5; // 顾客自己的气泡
+$primary-faint: #fbeee5;
+
+$agent: #2b5c78; // 人工客服专用的蓝，和小满的暖色一眼就能分开
+$agent-soft: #deeaf1;
+
+$ink: #2e211a; // 正文，深棕黑
+$ink-2: #665448; // 次要文字，在暖白底上对比度 6 以上
+$ink-3: #7c6858; // 时间这类小字，对比度也有 4.5
+
+$wheat: #f2cf87; // 麦黄：小满的脸、原文里标出来的句子
+$mark: #fbe9b8;
+
+$ok: #3f6b2f;
+$ok-soft: #e7efdd;
+$danger: #a8261c;
+$danger-soft: #fae5e1;
+$warn: #7d4e05;
+$warn-soft: #fbedcd;
+
+$radius: 6px;
+$rail: 252px; // 宽屏左边一条的宽度
+$panel: 420px; // 宽屏右边看原文的宽度
+$column: 720px; // 内容最宽到这里，再宽眼睛换行就累了
+$tab-h: 56px;
+$wide: 1000px; // 从这个宽度起改成左右布局，和 utils/layout.js 里的保持一致

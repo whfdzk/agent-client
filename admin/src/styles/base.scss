@@ -1,0 +1,130 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+dt {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+// 键盘按 Tab 走到哪要看得见
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+// ---------- 几个到处用的小类 ----------
+
+// 数字：每个数字一样宽，上下行能对齐，刷新时不左右抖
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 顾客和 AI 写的字原样显示，换行留着，很长的网址也不会把版面撑破
+.plain {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+// 白底带细边的一块，各个页面的内容都放在这里面
+.sheet {
+  padding: 16px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+// 长得像文字链接的按钮
+.text-btn {
+  padding: 0;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// 滚动条细一点，三栏并排时不占地方
+* {
+  scrollbar-color: #b9c3d6 transparent;
+  scrollbar-width: thin;
+}
+
+// 系统里关了动画的人，这里也跟着关
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
